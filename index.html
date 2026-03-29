@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NILARA | Curating Timeless Celebration</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-bg: #FFFFFF;
+            --text-dark: #111111;
+            --text-light: #555555;
+            --accent-silver: #BFC1C2;
+            --accent-light: #E5E5E5;
+            --bg-alt: #FAFAFA;
+            
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-slow: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --transition-med: 0.4s ease;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Scroll Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-med);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--text-dark);
+            transition: width var(--transition-med);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            background-color: var(--primary-bg);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p.tagline {
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition-med);
+            border: 1px solid var(--text-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: var(--primary-bg);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-dark);
+            color: var(--primary-bg);
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            background: var(--bg-alt);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+
+        /* --- Services Section --- */
+        .services {
+            background-color: var(--bg-alt);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-silver);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--primary-bg);
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px solid var(--accent-light);
+            transition: var(--transition-slow);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-silver);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--bg-alt);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            filter: grayscale(10%);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-med);
+        }
+
+        .portfolio-overlay h3 {
+            color: var(--primary-bg);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            transform: translateY(20px);
+            transition: var(--transition-med);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover .portfolio-overlay h3 {
+            transform: translateY(0);
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-masonry {
+            column-count: 3;
+            column-gap: 2rem;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            background: var(--bg-alt);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition-slow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            background-color: var(--bg-alt);
+        }
+
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--accent-silver);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition-med);
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-bottom-color: var(--text-dark);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            transition: var(--transition-med);
+            pointer-events: none;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:valid ~ label {
+            top: -1rem;
+            font-size: 0.7rem;
+            color: var(--text-dark);
+        }
+
+        .contact-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--accent-light);
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-social a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .footer-social a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--text-dark);
+            transition: width var(--transition-med);
+        }
+
+        .footer-social a:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--accent-silver);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .about-image {
+                height: 500px;
+            }
+            .gallery-masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Minimal approach for mobile, normally a hamburger menu here */
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p.tagline {
+                font-size: 0.9rem;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+            .section-padding {
+                padding: 5rem 0;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-masonry {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">Nilara</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">The Atelier</a></li>
+                    <li><a href="#services">Expertise</a></li>
+                    <li><a href="#portfolio">Curations</a></li>
+                    <li><a href="#contact">Inquire</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1 class="reveal">Nilara</h1>
+            <p class="tagline reveal" style="transition-delay: 0.2s;">Curating Timeless Celebration</p>
+            <div class="hero-ctas reveal" style="transition-delay: 0.4s;">
+                <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+                <a href="#portfolio" class="btn btn-secondary">View Portfolio</a>
+            </div>
+        </section>
+
+        <section class="section-padding container" id="about">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800" alt="Minimalist Event Detail">
+                </div>
+                <div class="about-content reveal">
+                    <h2>Intentional.<br>Composed.<br>Refined.</h2>
+                    <p>Nilara is a vision born from five individuals with a shared devotion to exceptional design and flawless execution. We believe celebrations should not be loud; they should be felt.</p>
+                    <p>Based in Kerala, we serve as an atelier for modern, style-conscious clients who appreciate the quiet power of curated luxury. We craft environments that balance architectural grace with emotional depth, ensuring your moments remain timeless.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding services" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p>Our Expertise</p>
+                    <h2>Design-Led Experiences</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <h3>Luxury Weddings</h3>
+                        <p>Architectural and editorial-style wedding curation for the discerning couple.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.1s;">
+                        <h3>Couture Events</h3>
+                        <p>Highly selective, bespoke gatherings designed with meticulous aesthetic rigor.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.2s;">
+                        <h3>Private Celebrations</h3>
+                        <p>Intimate, composed environments focused on connection and sensory elegance.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.3s;">
+                        <h3>Corporate Experiences</h3>
+                        <p>Premium brand activations and gala events executed with quiet sophistication.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container" id="portfolio">
+            <div class="section-header reveal">
+                <p>Selected Works</p>
+                <h2>Curated Portfolio</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800" alt="Event Setting">
+                    <div class="portfolio-overlay">
+                        <h3>The Glasshouse</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=800" alt="Editorial Detail">
+                    <div class="portfolio-overlay">
+                        <h3>Coastal Minimalism</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e325?auto=format&fit=crop&q=80&w=800" alt="Lighting Detail">
+                    <div class="portfolio-overlay">
+                        <h3>Monochrome Evening</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800" alt="Texture Detail">
+                    <div class="portfolio-overlay">
+                        <h3>Estate Pavilion</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container" id="gallery">
+            <div class="section-header reveal">
+                <p>Aesthetics</p>
+                <h2>Editorial Gallery</h2>
+            </div>
+            <div class="gallery-masonry reveal">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=600" alt="Gallery 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=600" alt="Gallery 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=600" alt="Gallery 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&q=80&w=600" alt="Gallery 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=600" alt="Gallery 5">
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding contact" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p>Selectivity</p>
+                    <h2>Begin the Conversation</h2>
+                </div>
+                <div class="contact-wrapper reveal">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="name" required>
+                            <label for="name">Full Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" required>
+                            <label for="phone">Phone Number</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" required></textarea>
+                            <label for="message">Event Details & Inquiry</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary contact-btn">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container reveal">
+            <div class="footer-logo">NILARA</div>
+            <div class="footer-tagline">Curating Timeless Celebration</div>
+            <div class="footer-social">
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Journal</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Nilara Events & Couture. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll reveal animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealObserver.observe(reveal);
+            });
+
+            // Trigger initial reveal for above-the-fold content immediately
+            setTimeout(() => {
+                reveals.forEach(reveal => {
+                    const rect = reveal.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
